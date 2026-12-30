@@ -72,4 +72,14 @@ function M.output(cmd)
 	end, 1000)
 end
 
+function M.float(cmd)
+	local term = M.get_terminal(nil, { name = " Float " })
+	term:open()
+	if cmd ~= nil then
+		term:clear()
+	end
+	vim.defer_fn(function()
+		term:send(cmd)
+	end, 1000)
+end
 return M

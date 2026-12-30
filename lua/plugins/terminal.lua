@@ -7,6 +7,7 @@ return {
 			{ "<leader>tt", require("utils.terminal").toggleterm, desc = "Toggle Terminal" },
 			{ "<leader>tn", require("utils.terminal").terminal, desc = "New Terminal" },
 			{ "<leader>to", require("utils.terminal").output, desc = "New Terminal" },
+			{ "<leader>tc", require("utils.terminal").float, desc = "New Terminal" },
 			{ "<leader>tl", require("utils.terminal").term_select, desc = "Terminals" },
 			{
 				"<leader>ts",

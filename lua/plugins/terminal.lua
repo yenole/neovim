@@ -5,6 +5,7 @@ return {
 		keys = {
 			{ "<c-/>", require("utils.terminal").toggleterm, mode = { "n", "i", "t" }, desc = "Toggle Terminal" },
 			{ "<leader>tt", require("utils.terminal").toggleterm, desc = "Toggle Terminal" },
+			{ "<leader>th", require("utils.terminal").hide, mode = { "n", "i", "t" }, desc = "Hide Terminal" },
 			{ "<leader>tn", require("utils.terminal").terminal, desc = "New Terminal" },
 			{ "<leader>to", require("utils.terminal").output, desc = "New Terminal" },
 			{ "<leader>tc", require("utils.terminal").float, desc = "New Terminal" },

@@ -47,6 +47,35 @@ function M.toggleterm()
 	term:toggle()
 end
 
+--- 隐藏当前所在的终端窗口（悬浮/分割均可），若当前不是终端则关闭最近打开的终端
+function M.hide()
+	local cur = vim.api.nvim_get_current_buf()
+	local toggleterm = require("toggleterm.terminal")
+
+	for _, term in ipairs(toggleterm.get_all(true)) do
+		if term.bufnr == cur and term:is_open() then
+			return term:close()
+		end
+	end
+
+	-- 当前 buffer 是终端但不归 toggleterm 管理
+	if vim.bo[cur].buftype == "terminal" then
+		vim.cmd("hide")
+		return
+	end
+
+	-- 光标不在终端时，隐藏最近打开的终端
+	local latest
+	for _, term in ipairs(toggleterm.get_all(true)) do
+		if term:is_open() and (latest == nil or term.id > latest.id) then
+			latest = term
+		end
+	end
+	if latest then
+		latest:close()
+	end
+end
+
 function M.lazyterm(cmd, opts)
 	opts = opts or {}
 	if cmd == nil then
